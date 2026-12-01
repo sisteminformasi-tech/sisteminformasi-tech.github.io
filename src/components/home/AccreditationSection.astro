@@ -7,6 +7,8 @@ const { lang = 'id' } = Astro.props;
 const isEn = lang === 'en';
 const certUrl = '/dokumen/akreditasi/Sertifikat-Akreditasi-LAM-INFOKOM-SI.pdf';
 const archiveCertUrl = '/dokumen/akreditasi/Sertifikat-Akreditasi-BAN-PT-SI-2018-2023.pdf';
+const institutionalCertUrl = '/dokumen/akreditasi/Sertifikat-Akreditasi-Institusi-UNDA-2026-2027.pdf';
+const institutionalArchiveCertUrl = '/dokumen/akreditasi/Sertifikat-Akreditasi-Institusi-UNDA-2021-2026.pdf';
 const spmiUrl = '/dokumen/akreditasi/22-Sept-2023-SPMI-LAM-INFOKOM.pptx';
 ---
 
@@ -67,6 +69,14 @@ const spmiUrl = '/dokumen/akreditasi/22-Sept-2023-SPMI-LAM-INFOKOM.pptx';
             </p>
           </div>
           <div class="flex flex-col gap-2 pt-1">
+            <a href={institutionalCertUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2.5 rounded bg-navy-900 hover:bg-navy-700 text-white text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-600 focus-visible:ring-offset-2">
+              <svg class="w-4 h-4 mr-2 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+              {isEn ? 'UNDA Institutional Accreditation 2026–2027 (PDF)' : 'Akreditasi Institusi UNDA 2026–2027 (PDF)'}
+            </a>
+            <a href={institutionalArchiveCertUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2.5 rounded-lg text-xs font-semibold border border-slate-300 text-slate-700 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-gold-500 focus:ring-offset-2 transition-colors">
+              <svg class="w-4 h-4 mr-1.5 shrink-0 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+              {isEn ? 'UNDA Institutional Accreditation 2021–2026 (PDF)' : 'Akreditasi Institusi UNDA 2021–2026 (PDF)'}
+            </a>
             <a href={certUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2.5 rounded bg-navy-900 hover:bg-navy-700 text-white text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-600 focus-visible:ring-offset-2">
               <svg class="w-4 h-4 mr-2 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
               {isEn ? 'Download Accreditation Certificate (PDF)' : 'Unduh Sertifikat Akreditasi (PDF)'}
