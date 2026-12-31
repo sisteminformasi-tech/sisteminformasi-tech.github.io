@@ -455,16 +455,17 @@ def process_civitas():
 
     consecutive_names = (
         "Deny Sundari, S.Kom., A.Md., M.M.S.I.",
+        "Dwika Lovitasari Yonia, S.Kom., M.Kom.",
         "Abdul Aziz, S.Pd., M.Pd.",
         "Serika Zai, S.Pd., M.Pd.",
     )
     faculty_by_name = {d["name"]: d for d in faculty_list}
     if all(name in faculty_by_name for name in consecutive_names):
-        deny, aziz, serika = (faculty_by_name[name] for name in consecutive_names)
-        faculty_list.remove(aziz)
-        faculty_list.remove(serika)
+        deny, *following = (faculty_by_name[name] for name in consecutive_names)
+        for lecturer in following:
+            faculty_list.remove(lecturer)
         insert_at = faculty_list.index(deny) + 1
-        faculty_list[insert_at:insert_at] = [aziz, serika]
+        faculty_list[insert_at:insert_at] = following
 
     civitas_data = {
         "faculty": faculty_list, # 12 Dosen
