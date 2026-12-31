@@ -34,7 +34,7 @@ const t = lang === 'id'
       title: rg.name,
       subtitle: rg.name_id,
     };
-const focusChips = splitFocus(rg.focus);
+const focusChips = rg.focus_chips ?? splitFocus(rg.focus);
 const members = rg.members.map((m: string) => ({
   name: cleanMember(m),
   lead: isCoordinatorEntry(m),

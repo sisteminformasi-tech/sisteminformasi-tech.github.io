@@ -453,6 +453,19 @@ def process_civitas():
             "role_category": "faculty"
         })
 
+    consecutive_names = (
+        "Deny Sundari, S.Kom., A.Md., M.M.S.I.",
+        "Abdul Aziz, S.Pd., M.Pd.",
+        "Serika Zai, S.Pd., M.Pd.",
+    )
+    faculty_by_name = {d["name"]: d for d in faculty_list}
+    if all(name in faculty_by_name for name in consecutive_names):
+        deny, aziz, serika = (faculty_by_name[name] for name in consecutive_names)
+        faculty_list.remove(aziz)
+        faculty_list.remove(serika)
+        insert_at = faculty_list.index(deny) + 1
+        faculty_list[insert_at:insert_at] = [aziz, serika]
+
     civitas_data = {
         "faculty": faculty_list, # 12 Dosen
         "assistants": assistant_list # 3 Asdos
@@ -612,8 +625,8 @@ def process_research_groups():
         {
             "id": "edutech-rg",
             "code": "EDUTECH-RG",
-            "name": "Educational Technology, General Education & Karakter Research Group",
-            "name_id": "Kelompok Riset Teknologi Pendidikan, General Education & Karakter",
+            "name": "Educational Technology & AI-Enhanced Learning Research Group",
+            "name_id": "Kelompok Riset Teknologi Pendidikan & Pembelajaran Berbasis AI",
             "coordinator": "Abdul Aziz, S.Pd., M.Pd.",
             "coordinator_nuptk": "1953765666130272",
             "members": [
@@ -626,22 +639,30 @@ def process_research_groups():
             "assistants": [
                 "Dody Erlangga, S.Kom."
             ],
-            "focus": "Digital Pedagogy, Gamifikasi Media Pembelajaran, E-Learning Berbasis Outcome-Based Education (OBE), dan Penguatan Karakter/Integritas Mahasiswa Era AI.",
+            "focus": "Digital Pedagogy & Pembelajaran Berbasis AI (Generative AI/LLM dalam Pendidikan Tinggi), Literasi Digital & Akademik Berbantuan AI, E-Learning, Learning Analytics & Outcome-Based Education (OBE), Etika AI & Integritas Akademik Mahasiswa, dan Gamifikasi & Media Pembelajaran Adaptif.",
+            "focus_chips": [
+                "Digital Pedagogy & Pembelajaran Berbasis AI (Generative AI/LLM dalam Pendidikan Tinggi)",
+                "Literasi Digital & Akademik Berbantuan AI",
+                "E-Learning, Learning Analytics & Outcome-Based Education (OBE)",
+                "Etika AI & Integritas Akademik Mahasiswa",
+                "Gamifikasi & Media Pembelajaran Adaptif"
+            ],
             "roadmap": [
-                "Model integrasi taksonomi Bloom revisi pada Learning Management System (Moodle & Edlink) berbasis asesmen OBE.",
-                "Pengembangan instrumen evaluasi pembelajaran bermakna (meaningful learning) pada mahasiswa ilmu komputer kelas malam dan pekerja.",
-                "Desain kerangka kerja etika akademik pencegahan plagiarisme berbasis Generative AI pada mahasiswa tingkat sarjana.",
-                "Gamifikasi asesmen formatif untuk meningkatkan retensi dan pemahaman konsep algoritma pemrograman dasar."
+              "Model integrasi taksonomi Bloom revisi pada Learning Management System (Moodle & Edlink) berbasis asesmen OBE, diperluas dengan pendekatan Educational Design Research dan audit log interaksi LLM.",
+              "Pengembangan instrumen evaluasi pembelajaran bermakna (meaningful learning) pada mahasiswa ilmu komputer kelas malam dan pekerja, termasuk evaluasi penerimaan teknologi AI di kelas.",
+              "Desain kerangka kerja etika akademik pencegahan plagiarisme dan cognitive offloading berbasis Generative AI pada mahasiswa tingkat sarjana.",
+              "Rancang bangun dan evaluasi sistem pembelajaran adaptif dan modul microlearning interaktif, dengan komponen gamifikasi asesmen formatif dan dukungan AI, untuk literasi digital, komunikasi akademik, dan etika profesi TI."
             ],
             "flagship_publications": [
                 "Penguatan Budaya Mutu Sekolah melalui Pendampingan Akreditasi di SMPN Satu Atap (2023)",
                 "Evaluasi Penerapan E-Learning Moodle Terhadap Motivasi Belajar Mahasiswa Komputer (2022)"
             ],
             "thesis_topics": [
-                "Pengembangan Game Edukasi Pembelajaran Logika Algoritma Berbasis Unity untuk Siswa SMK Rekayasa Perangkat Lunak.",
-                "Evaluasi Efektivitas Pembelajaran Berbasis OBE Menggunakan Analytics Log Activity LMS Moodle.",
-                "Rancang Bangun Sistem Evaluasi Kepuasan Mahasiswa Terhadap Pembelajaran Dosen Berbasis Web.",
-                "Pengembangan Modul Pembelajaran Interaktif Etika Profesi TI Berbasis Microlearning."
+              "Rancang Bangun Prototipe Aplikasi Web AI-Augmented Scaffolding dan Audit Log Interaksi LLM untuk Pembelajaran Penulisan Ilmiah Mahasiswa.",
+              "Evaluasi Efektivitas Pembelajaran Berbasis OBE Menggunakan Learning Analytics Log Aktivitas LMS Moodle/Edlink.",
+              "Rancang Bangun Sistem Evaluasi Kepuasan Mahasiswa terhadap Pembelajaran Dosen Berbasis Web.",
+              "Pengembangan Platform Pembelajaran Interaktif Etika Profesi TI, Integritas Akademik, dan Literasi AI Kritis Berbasis Microlearning.",
+              "Pengembangan Game Edukasi Logika Algoritma untuk Mahasiswa Baru SI."
             ]
         }
     ]
